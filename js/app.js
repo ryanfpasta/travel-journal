@@ -75,6 +75,7 @@
       row("redeem", "Export memory box", "A keepsake to open on a laptop", 'data-go="export"') +
       row("tune", "Website versions", sites().length ? plural(sites().length, "version") + ", e.g. family or friends" : "Different photos for different people", 'data-go="#/sites"') +
       '<div class="mhead">App</div>' +
+      row("info", "How to use", "Everyday steps", 'data-go="#/howto"') +
       row("settings", "Settings", "Location, storage, camera help", 'data-go="#/more"') +
       '<p class="mver">Travel Journal ' + APP_VERSION + "</p></nav>";
     document.body.appendChild(el);
@@ -1738,6 +1739,48 @@
   // ---- Router ----
 
   var currentRoute = null;
+  // ---- How to use ----
+  var HOW_TO = [
+    ["Before you go", [
+      "Add the app to your Home Screen (in Safari, Share, then Add to Home Screen) and always open it from that icon.",
+      "Open it once with signal, then check it still opens in Airplane mode.",
+      "☰ › Trip setup: give the trip its name and dates.",
+      "Allow camera and location when asked (“While Using the App”).",
+    ]],
+    ["Each day", [
+      "Today › Take photo or Video. Library adds pictures you took with another camera.",
+      "Tap Update beside the place name to save where you are. The app only logs location while it is open.",
+      "Under “How was today?” add a few words, a mood and stars. Note records a meal or anything else.",
+      "Tap a photo to add a comment.",
+    ]],
+    ["Tidying up", [
+      "Deleted photos wait 30 days in ☰ › Recently deleted.",
+      "Hidden photos stay in backups but are left out of the journal and memory box.",
+      "☰ › Clean up suggests similar and blurry shots. Nothing is deleted unless you pick it.",
+    ]],
+    ["Back up", [
+      "☰ › Back up now, ideally every evening. Choose Save to Files (iCloud Drive is safest).",
+      "To get it back: ☰ › Settings › Backup and restore › Restore from a backup. It adds what’s missing and never removes what you added since.",
+      "Never delete the Home Screen icon without a backup saved: it can erase the journal.",
+    ]],
+    ["Combine both phones", [
+      "Back up on the iPhone and send the zip to the Android phone (Google Drive works well).",
+      "On the Android phone, ☰ › Add a partner’s trip and pick that zip. Adding it again makes no copies.",
+    ]],
+    ["Memory box", [
+      "☰ › Export memory box, then move the zip to a laptop.",
+      "Extract the whole zip first, then open memory-box/index.html. It needs no internet.",
+      "For a detailed map, restore your backup on the Android phone and export from there.",
+    ]],
+  ];
+  function viewHowTo() {
+    return '<div class="page">' + appbar("How to use", { back: true, solid: true }) +
+      HOW_TO.map(function (s) {
+        return '<section class="card"><h2 class="card-title">' + s[0] + '</h2><ul class="howto">' +
+          s[1].map(function (l) { return "<li>" + esc(l) + "</li>"; }).join("") + "</ul></section>";
+      }).join("") + "</div>";
+  }
+
   function parse() {
     var h = (location.hash || "#/today").slice(2).split("/");
     return { name: h[0] || "today", arg: h[1] ? decodeURIComponent(h[1]) : null };
@@ -1776,7 +1819,7 @@
     if (r.name !== "photos") sel = null;
     var V = {
       today: [viewToday, bindToday], journal: [viewJournal, bindJournal], photos: [viewPhotos, bindPhotos], review: [viewReview, bindReview], sites: [viewSites, bindSites], site: [viewSite, bindSite], map: [viewMap, bindMap],
-      more: [viewMore, bindMore], day: [viewDay, bindDay], place: [viewPlace, bindPlace], entry: [viewEntry, bindEntry], photo: [viewPhoto, bindPhoto],
+      more: [viewMore, bindMore], howto: [viewHowTo], day: [viewDay, bindDay], place: [viewPlace, bindPlace], entry: [viewEntry, bindEntry], photo: [viewPhoto, bindPhoto],
     }[r.name] || [viewToday, bindToday];
     // Leaving an entry that was never filled in removes it, so stray taps don't leave blank rows.
     if (!sameRoute && currentRoute && currentRoute.indexOf("entry/") === 0) {
@@ -1795,7 +1838,7 @@
     $$("[data-menu]", view).forEach(function (b) { b.onclick = openMenu; });
     $$("[data-newtrip]", view).forEach(function (b) { b.onclick = function (e) { e.preventDefault(); newTripSheet(); }; });
     $$("[data-back]", view).forEach(function (b) { b.onclick = function () { if (history.length > 1) history.back(); else go("#/today"); }; });
-    var tab = { day: "journal", place: "map", entry: "today", photo: "photos", review: "photos", more: "", sites: "", site: "" }[r.name];
+    var tab = { day: "journal", place: "map", entry: "today", photo: "photos", review: "photos", more: "", howto: "", sites: "", site: "" }[r.name];
     if (tab == null) tab = r.name;
     if (tab && !TABS.some(function (t) { return t[0] === tab; })) tab = "today";
     renderTabs(tab);

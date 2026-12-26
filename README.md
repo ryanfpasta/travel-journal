@@ -27,7 +27,7 @@ Journals from v1.0 become one trip on first start (database version 2).
 ## Tabs (v1.4)
 
 **Today** (Take photo, Library, Video, Note, today's photos, "How was today?"), **Journal** (the days as
-a list or a calendar), **Photos** and **Map**. The ☰ menu at the top left holds trips, photo housekeeping, backup and Settings.
+a list or a calendar), **Photos** and **Map**. The ☰ menu at the top left holds trips, photo housekeeping, backup, **How to use** (1.7.2, text in `HOW_TO` in `js/app.js`) and Settings.
 
 ## Photos tab: clean up and comments
 
