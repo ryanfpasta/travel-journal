@@ -99,6 +99,8 @@ body.scrolled .appbar .trip-sub { opacity: 0; pointer-events: none; }
 /* ---- Cards ---- */
 .card { display: block; background: var(--panel); border-radius: 20px; padding: 16px; margin: 12px 0; color: var(--text); box-shadow: 0 0 0 1px var(--hair), 0 1px 2px var(--hair); }
 .card-title { display: block; font-weight: 700; font-size: 17px; margin: 0 0 8px; }
+.howto { margin: 0; padding-left: 20px; }
+.howto li { margin: 8px 0; }
 a.card, button.card { cursor: pointer; transition: transform .15s var(--ease), background .15s; }
 a.card:active, button.card:active, .row:active, .chip:active { transform: scale(.98); }
 .card.warn { background: var(--warn-bg); color: var(--warn-text); }
